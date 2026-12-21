@@ -1,3 +1,4 @@
+
 package com.joysistvi.recordingapp.model;
 
 public class Album {
@@ -6,7 +7,7 @@ public class Album {
     private int year;
     private int artistId;
     private String artistName;
-
+    private boolean archived; // is_archived
 
     public Album() {
     }
@@ -17,14 +18,12 @@ public class Album {
         this.year = year;
         this.artistId = artistId;
         this.artistName = artistName;
-
     }
 
     public Album(String name, int year, int artistId) {
         this.name = name;
         this.year = year;
         this.artistId = artistId;
-
     }
 
     public int getId() {
@@ -67,5 +66,11 @@ public class Album {
         this.artistName = artistName;
     }
 
+    public boolean isArchived() {
+        return archived;
+    }
 
+    public void setArchived(boolean archived) {
+        this.archived = archived;
+    }
 }

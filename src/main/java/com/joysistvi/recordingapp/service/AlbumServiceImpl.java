@@ -1,11 +1,14 @@
+
 package com.joysistvi.recordingapp.service;
 
 import com.joysistvi.recordingapp.model.Album;
 import com.joysistvi.recordingapp.repository.AlbumRepository;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class AlbumServiceImpl implements AlbumService {
+
     private final AlbumRepository albumRepository;
 
     public AlbumServiceImpl(AlbumRepository albumRepository) {
@@ -27,7 +30,10 @@ public class AlbumServiceImpl implements AlbumService {
         if (!isValidAlbumInput(name, year, artistId)) {
             return false;
         }
-        return albumRepository.save(new Album(name.trim(), year, artistId));
+
+        return albumRepository.save(
+                new Album(name.trim(), year, artistId)
+        );
     }
 
     @Override
@@ -36,9 +42,11 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
+
         if (!isValidAlbumInput(name, year, artistId)) {
             return false;
         }
+
         Album album = new Album(id, name.trim(), year, artistId, null);
         return albumRepository.update(album);
     }
@@ -49,6 +57,7 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
+
         return albumRepository.deleteById(id);
     }
 
@@ -58,6 +67,7 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
+
         return albumRepository.archiveById(id);
     }
 
@@ -67,6 +77,7 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
+
         return albumRepository.restoreById(id);
     }
 
@@ -78,31 +89,46 @@ public class AlbumServiceImpl implements AlbumService {
         }
 
         List<Album> results = albumRepository.searchByName(keyword.trim());
+
         return results != null ? results : new ArrayList<>();
     }
 
-    // Sa AlbumServiceImpl
     @Override
     public Album findById(int id) {
         if (id <= 0) {
             return null;
         }
+
+        return albumRepository.findById(id);
+    }
+
+    // Required getAlbumById method
+    @Override
+    public Album getAlbumById(int id) {
+        if (id <= 0) {
+            return null;
+        }
+
         return albumRepository.findById(id);
     }
 
     private boolean isValidAlbumInput(String name, int year, int artistId) {
+
         if (name == null || name.trim().isEmpty()) {
             System.out.println("Validation Error: Album name cannot be blank.");
             return false;
         }
+
         if (year < 1900 || year > 2100) {
             System.out.println("Validation Error: Release year must be between 1900 and 2100.");
             return false;
         }
+
         if (artistId <= 0) {
             System.out.println("Validation Error: Artist ID must be greater than 0.");
             return false;
         }
+
         return true;
     }
 }
