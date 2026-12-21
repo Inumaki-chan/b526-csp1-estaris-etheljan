@@ -1,3 +1,4 @@
+
 package com.joysistvi.recordingapp.service;
 
 import com.joysistvi.recordingapp.model.Song;
@@ -7,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SongServiceImpl implements SongService {
+
     private final SongRepository songRepository;
 
     public SongServiceImpl(SongRepository songRepository) {
@@ -28,7 +30,10 @@ public class SongServiceImpl implements SongService {
         if (!isValidSongInput(title, genre, length, albumId)) {
             return false;
         }
-        return songRepository.save(new Song(0, title.trim(), genre.trim(), length.trim(), albumId, null));
+
+        return songRepository.save(
+                new Song(0, title.trim(), genre.trim(), length.trim(), albumId, null)
+        );
     }
 
     @Override
@@ -37,10 +42,14 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Song ID must be positive.");
             return false;
         }
+
         if (!isValidSongInput(title, genre, length, albumId)) {
             return false;
         }
-        return songRepository.update(new Song(id, title.trim(), genre.trim(), length.trim(), albumId, null));
+
+        return songRepository.update(
+                new Song(id, title.trim(), genre.trim(), length.trim(), albumId, null)
+        );
     }
 
     @Override
@@ -49,6 +58,7 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Song ID must be positive.");
             return false;
         }
+
         return songRepository.deleteById(id);
     }
 
@@ -58,6 +68,7 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Song ID must be positive.");
             return false;
         }
+
         return songRepository.archiveById(id);
     }
 
@@ -67,6 +78,7 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Song ID must be positive.");
             return false;
         }
+
         return songRepository.restoreById(id);
     }
 
@@ -78,39 +90,47 @@ public class SongServiceImpl implements SongService {
         }
 
         List<Song> results = songRepository.searchByTitle(keyword.trim());
-        if (results != null) {
-            return results;
-        } else {
-            return new ArrayList<>();
-        }
+
+        return results != null ? results : new ArrayList<>();
     }
 
-    // Sa SongServiceImpl
     @Override
     public Song findById(int id) {
+        return getSongById(id);
+    }
+
+    @Override
+    public Song getSongById(int id) {
         if (id <= 0) {
+            System.out.println("Validation Error: Song ID must be positive.");
             return null;
         }
+
         return songRepository.findById(id);
     }
 
     private boolean isValidSongInput(String title, String genre, String length, int albumId) {
+
         if (title == null || title.trim().isEmpty()) {
             System.out.println("Validation Error: Song title cannot be blank.");
             return false;
         }
+
         if (genre == null || genre.trim().isEmpty()) {
             System.out.println("Validation Error: Genre cannot be blank.");
             return false;
         }
+
         if (length == null || !length.trim().matches("\\d{1,7}:[0-5]\\d")) {
-            System.out.println("Validation Error: Song length must use M:SS format (seconds 00-59, max 10 characters).");
+            System.out.println("Validation Error: Song length must use M:SS format.");
             return false;
         }
+
         if (albumId <= 0) {
             System.out.println("Validation Error: Album ID must be positive.");
             return false;
         }
+
         return true;
     }
 }
